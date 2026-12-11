@@ -360,13 +360,13 @@ export default function App() {
                   aria-hidden="true"
                   className="h-7 w-7 rounded-lg object-cover shrink-0"
                 />
-                <span className="inline-flex items-baseline gap-0.5">
+                <span className="inline-flex items-end gap-0.5">
                   <img
                     src={`${import.meta.env.BASE_URL}assets/aistudio/arsh-logo-white_c80894e7.png`}
                     alt="Arsh.io"
                     className="h-5 w-auto object-contain shrink-0"
                   />
-                  <span className="font-display text-sm font-semibold text-zinc-400 leading-none">
+                  <span className="font-display text-sm font-semibold text-zinc-300 leading-none -translate-y-[3px]">
                     .io
                   </span>
                 </span>
