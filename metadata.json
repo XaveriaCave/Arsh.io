@@ -1,0 +1,6 @@
+{
+  "name": "Arsh",
+  "description": "Arsh is a software product group and engineering studio building Curiosity.Box, Office.Studio, ArshMind, Neo Financial Planner, and custom AI systems.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
