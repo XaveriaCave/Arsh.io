@@ -2,15 +2,18 @@ import { useState } from 'react';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import {
   APPROACH_PRINCIPLES,
+  CONTACT_INFO,
   GROUP_HIGHLIGHTS,
   HERO_MEDIA,
   PRODUCTS,
   PROOF_METRICS,
   ProductItem,
   SERVICES,
+  VENTURE_LABS,
 } from './data/arshData';
 import { Header } from './components/Header';
 import { SafeImage } from './components/SafeImage';
+import { ProductImageSlider } from './components/ProductImageSlider';
 import { EcosystemWorkbench } from './components/EcosystemWorkbench';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { BookingSection } from './components/BookingSection';
@@ -56,9 +59,9 @@ export default function App() {
                 </h1>
 
                 <p className="text-base sm:text-lg text-zinc-400 leading-relaxed max-w-xl">
-                  Arsh.io builds and operates four specialized platforms—Curiosity.Box, Office.Studio,
-                  ArshMind, and Neo Financial Planner—while partnering with ambitious teams to take
-                  new software ideas from blueprint to production in 45 days.
+                  Arsh.io builds and operates four core platforms—Office.Studio, Curiosity.Box,
+                  ArshMind, and Workstation—alongside Venture Labs builds while partnering with
+                  ambitious teams to take new software ideas from blueprint to production in 45 days.
                 </p>
 
                 <div className="pt-2 flex flex-wrap items-center gap-5">
@@ -112,7 +115,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 2. Product Ecosystem Grid + Interactive Workbench */}
+        {/* 2. Product Ecosystem Grid + Interactive Workbench + Venture Labs */}
         <section
           id="products"
           aria-labelledby="products-heading"
@@ -128,9 +131,9 @@ export default function App() {
                 Four specialized platforms owned and operated by Arsh.io.
               </h2>
               <p className="text-base text-zinc-400 leading-relaxed">
-                Each product addresses a distinct operational or personal discipline—from
-                company-wide AI agent orchestration to gamified learning, life planning, and
-                financial clarity.
+                Each product addresses a distinct operational or personal discipline—from 3D
+                company-wise AI agent orchestration to gamified learning, scenario planning, and
+                founder collaboration.
               </p>
             </div>
 
@@ -145,7 +148,7 @@ export default function App() {
                   >
                     <div className="p-6 sm:p-8 space-y-5">
                       <div className="flex items-center justify-between gap-4">
-                        <div className="flex items-center gap-2 text-xs text-zinc-400">
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
                           <span className="font-mono tabular-nums text-zinc-300">
                             {product.index}
                           </span>
@@ -179,26 +182,39 @@ export default function App() {
                           </li>
                         ))}
                       </ul>
+
+                      <p className="text-xs text-zinc-500 pt-1">
+                        {product.techStack.join(' · ')}
+                      </p>
                     </div>
 
                     <div className="px-6 sm:px-8 pb-6 sm:pb-8 space-y-5">
-                      <div className="aspect-[16/9] rounded-xl overflow-hidden border border-zinc-800/80 bg-zinc-950">
-                        <SafeImage
-                          src={product.image}
-                          alt={product.imageAlt}
-                          fallbackTitle={product.name}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
+                      <ProductImageSlider
+                        images={product.images}
+                        fallbackTitle={product.name}
+                      />
 
                       <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                        <button
-                          type="button"
-                          onClick={() => setSelectedProduct(product)}
-                          className="text-sm font-medium text-zinc-200 hover:text-white underline underline-offset-4 decoration-zinc-700 hover:decoration-zinc-400 transition-colors cursor-pointer"
-                        >
-                          Inspect Architecture
-                        </button>
+                        <div className="flex items-center gap-4">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedProduct(product)}
+                            className="text-sm font-medium text-zinc-200 hover:text-white underline underline-offset-4 decoration-zinc-700 hover:decoration-zinc-400 transition-colors cursor-pointer"
+                          >
+                            Inspect Architecture
+                          </button>
+                          {product.liveUrl && (
+                            <a
+                              href={product.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors"
+                            >
+                              <span>Launch Live</span>
+                              <ArrowUpRight className="w-3.5 h-3.5" />
+                            </a>
+                          )}
+                        </div>
                         <button
                           type="button"
                           onClick={() => scrollToBooking(product.name)}
@@ -216,10 +232,88 @@ export default function App() {
 
             {/* Interactive Product Architecture Workbench */}
             <EcosystemWorkbench onBookProduct={(name) => scrollToBooking(name)} />
+
+            {/* Venture Labs / Additional Live Builds */}
+            <div className="mt-20 pt-16 border-t border-zinc-800/80">
+              <div className="max-w-2xl space-y-3 mb-10">
+                <p className="text-xs font-medium text-blue-400">Venture Labs</p>
+                <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-50 text-balance">
+                  Additional live builds and experimental systems from Arsh.io Labs.
+                </h3>
+                <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
+                  Specialized interactive sandboxes, multi-agent research swarms, and simulation
+                  tools actively shipped and maintained alongside our core suite.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {VENTURE_LABS.map((lab) => (
+                  <article
+                    key={lab.id}
+                    className="rounded-2xl border border-zinc-800/90 bg-[#111114] overflow-hidden flex flex-col justify-between hover:border-zinc-700 transition-colors"
+                  >
+                    <div className="p-6 space-y-4">
+                      <div className="flex items-center gap-2 text-xs text-zinc-400">
+                        <span className="font-mono tabular-nums text-zinc-300">{lab.index}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{lab.category}</span>
+                      </div>
+
+                      <div className="space-y-2">
+                        <h4 className="font-display text-xl font-semibold text-zinc-50">
+                          {lab.name}
+                        </h4>
+                        <p className="text-sm text-zinc-400 leading-relaxed">{lab.description}</p>
+                      </div>
+
+                      <p className="text-xs text-zinc-500">{lab.stack.join(' · ')}</p>
+                    </div>
+
+                    <div className="px-6 pb-6 space-y-4">
+                      <div className="aspect-[16/9] rounded-xl overflow-hidden border border-zinc-800/80 bg-zinc-950 flex items-center justify-center">
+                        <SafeImage
+                          src={lab.image}
+                          alt={lab.imageAlt}
+                          fallbackTitle={lab.name}
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+
+                      <div className="flex items-center justify-between gap-4 pt-1">
+                        {lab.liveUrl ? (
+                          <a
+                            href={lab.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors"
+                          >
+                            <span>Open Live Build</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                          </a>
+                        ) : (
+                          <span className="text-xs text-zinc-500">Internal Release</span>
+                        )}
+
+                        {lab.githubUrl && (
+                          <a
+                            href={lab.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs font-medium text-zinc-300 hover:text-white underline underline-offset-4 decoration-zinc-700 hover:decoration-zinc-400 transition-colors"
+                          >
+                            Source Code
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
-        {/* 3. Parent Services & Rapid Delivery Model */}
+        {/* 3. Parent Services & Concrete Tech Stack Capabilities */}
         <section
           id="services"
           aria-labelledby="services-heading"
@@ -229,13 +323,13 @@ export default function App() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
               <div className="lg:col-span-7 space-y-3">
                 <p className="text-xs font-medium text-blue-400">
-                  Engineering &amp; Advisory Services
+                  Engineering &amp; Tech Stack Capabilities
                 </p>
                 <h2
                   id="services-heading"
                   className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-50 text-balance"
                 >
-                  Idea to production software, engineered with discipline.
+                  Production software engineered across 3D, AI, backend, and ERP stacks.
                 </h2>
               </div>
               <div className="lg:col-span-5 lg:text-right">
@@ -257,7 +351,7 @@ export default function App() {
                   key={service.index}
                   className="py-8 lg:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start"
                 >
-                  <div className="lg:col-span-4 space-y-2">
+                  <div className="lg:col-span-4 space-y-2.5">
                     <div className="flex items-center gap-2.5 text-xs text-zinc-400">
                       <span className="font-mono tabular-nums text-blue-400">
                         {service.index}.
@@ -267,6 +361,9 @@ export default function App() {
                     <h3 className="font-display text-xl sm:text-2xl font-semibold text-zinc-50">
                       {service.title}
                     </h3>
+                    <p className="text-xs font-mono text-zinc-400 leading-relaxed pt-1">
+                      {service.stack.join(' · ')}
+                    </p>
                   </div>
 
                   <div className="lg:col-span-4">
@@ -372,18 +469,42 @@ export default function App() {
                 </span>
               </a>
               <p className="text-sm text-zinc-400 leading-relaxed max-w-sm">
-                Parent group for Curiosity.Box, Office.Studio, ArshMind, Neo Financial Planner, and
+                Parent group for Office.Studio, Curiosity.Box, ArshMind, Workstation, and
                 rapid product engineering services.
               </p>
-              <p className="text-xs text-zinc-500">
-                Direct inquiries:{' '}
-                <a
-                  href="mailto:hello@arsh.io"
-                  className="text-zinc-300 hover:text-white transition-colors"
-                >
-                  hello@arsh.io
-                </a>
-              </p>
+              <div className="space-y-1 text-xs text-zinc-500 pt-1">
+                <p>
+                  Email:{' '}
+                  <a
+                    href={`mailto:${CONTACT_INFO.email}`}
+                    className="text-zinc-300 hover:text-white transition-colors"
+                  >
+                    {CONTACT_INFO.email}
+                  </a>
+                </p>
+                <p>
+                  Phone:{' '}
+                  <a
+                    href={CONTACT_INFO.phoneHref}
+                    className="text-zinc-300 hover:text-white font-mono tabular-nums transition-colors"
+                  >
+                    {CONTACT_INFO.phoneDisplay}
+                  </a>
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-4 pt-2 text-xs text-zinc-400">
+                {CONTACT_INFO.socials.map((soc) => (
+                  <a
+                    key={soc.label}
+                    href={soc.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-white transition-colors"
+                  >
+                    {soc.label}
+                  </a>
+                ))}
+              </div>
             </div>
 
             <div className="md:col-span-3 space-y-3">

@@ -8,8 +8,17 @@ interface EcosystemWorkbenchProps {
 
 const DEPARTMENTS = [
   {
+    id: 'executive',
+    name: 'Global Executive Suite (HQ-301)',
+    agents: [
+      { role: 'Strategy & Operations Lead', model: '3D Spatial Seat · Floor 03', mode: 'Live Routing' },
+      { role: 'Accounting & PDF Invoicing Agent', model: 'Ledger-Synced', mode: 'Approval-Gated' },
+    ],
+    routingRule: '2D CAD polygon boundaries and 3D furniture layout synced with office agent permissions.',
+  },
+  {
     id: 'engineering',
-    name: 'Engineering Desk',
+    name: 'Engineering Campus Suite',
     agents: [
       { role: 'PR Review & Security Gate', model: 'Policy-Bound', mode: 'Auto-Triage' },
       { role: 'Release & Rollback Coordinator', model: 'Approval-Gated', mode: 'Human Sign-off' },
@@ -25,52 +34,100 @@ const DEPARTMENTS = [
     ],
     routingRule: 'Routes variances over $500 directly to Controller approval queue.',
   },
-  {
-    id: 'growth',
-    name: 'Customer & Support',
-    agents: [
-      { role: 'Tier-1 Diagnostic Router', model: 'KB-Grounded', mode: 'Live Queue' },
-      { role: 'Renewal Risk Briefings', model: 'CRM-Synced', mode: 'Weekly Digest' },
-    ],
-    routingRule: 'Escalates SLA-sensitive enterprise tickets within 180 seconds.',
-  },
 ];
 
 const QUEST_MODULES = [
-  { id: 'q1', title: 'Systems & Mental Models', quests: '6 Quests', mastery: 100, completed: true },
-  { id: 'q2', title: 'Applied Probability & Logic', quests: '8 Quests', mastery: 75, completed: false },
-  { id: 'q3', title: 'Interactive Architecture Lab', quests: '5 Quests', mastery: 40, completed: false },
+  { id: 'q1', title: 'Systems & Mental Models', quests: '6 Quests', mastery: 100 },
+  { id: 'q2', title: 'Applied Probability & Logic', quests: '8 Quests', mastery: 75 },
+  { id: 'q3', title: 'Interactive Architecture Lab', quests: '5 Quests', mastery: 40 },
 ];
 
-const PLANNER_BLOCKS = [
-  { time: '07:30 – 09:30', block: 'Deep Architecture & Strategy', horizon: 'Q2 Launch Priority', energy: 'Peak Focus' },
-  { time: '10:00 – 11:30', block: 'Partner & Product Reviews', horizon: 'Team Sync', energy: 'Collaborative' },
-  { time: '14:00 – 16:00', block: 'Protected Build Sprint', horizon: 'Milestone 03', energy: 'Steady Execution' },
-  { time: '17:30 – 18:00', block: 'Daily Closure & Next-Day Prep', horizon: 'Habit Loop', energy: 'Low Load' },
+const SCENARIO_PATHS = [
+  {
+    id: 'path-01',
+    code: 'Path 01',
+    title: 'Upskill & Career Switch',
+    risk: 'Medium Risk',
+    upside: 'Extreme (5-Yr)',
+    timeline: '8–14 Months',
+    confidence: '74%',
+    phases: [
+      { span: 'Months 1–12', detail: 'Target market-disrupting skills, complete structured builds, and open tactical networks.' },
+      { span: 'Year 1–2 · Transition', detail: 'Enter high-growth engineering roles with a 30–60% step-up from baseline compensation.' },
+      { span: 'Year 3–4 · Compounding', detail: 'Leadership pathways open and capital accumulation compounds into index leverage.' },
+    ],
+  },
+  {
+    id: 'path-02',
+    code: 'Path 02',
+    title: 'Launch Own Venture',
+    risk: 'High Risk',
+    upside: 'Uncapped (5-Yr)',
+    timeline: '12–24 Months',
+    confidence: '62%',
+    phases: [
+      { span: 'Months 1–6', detail: 'Ship MVP within a 45-day sprint window and validate early paid customer retention.' },
+      { span: 'Year 1–2 · Distribution', detail: 'Iterate on unit economics, automate onboarding, and harden recurring infrastructure.' },
+      { span: 'Year 3–4 · Scale', detail: 'Expand product suite under parent group leverage with compounding recurring margin.' },
+    ],
+  },
+  {
+    id: 'path-03',
+    code: 'Path 03',
+    title: 'Relocate / New Market',
+    risk: 'Medium Risk',
+    upside: 'High (5-Yr)',
+    timeline: '6–10 Months',
+    confidence: '78%',
+    phases: [
+      { span: 'Months 1–4', detail: 'Benchmark target market demand, visa or remote compliance, and cost-of-living runway.' },
+      { span: 'Year 1–2 · Anchoring', detail: 'Establish local network parity and higher currency purchasing power.' },
+      { span: 'Year 3–4 · Stability', detail: 'Lock in long-term residency flexibility and diversified asset allocation.' },
+    ],
+  },
 ];
 
-const LEDGER_ALLOCATIONS = [
-  { category: 'Operating Runway Reserve', ratio: '32%', monthly: '$4,200.00', delta: '+4.2%' },
-  { category: 'Long-Term Index & Treasury', ratio: '28%', monthly: '$3,675.00', delta: '+1.8%' },
-  { category: 'Core Living & Commitments', ratio: '30%', monthly: '$3,937.50', delta: '-2.1%' },
-  { category: 'Discretionary & Learning', ratio: '10%', monthly: '$1,312.50', delta: '0.0%' },
+const WORKSTATION_PROJECTS = [
+  {
+    id: 'ws-1',
+    title: 'CodeLearn: Interactive Coding Education',
+    status: 'Open · Looking for Contributors',
+    tags: 'Analytics · Cybersecurity · Mobile',
+    members: '2 Members · 6 Supporters',
+    summary: 'Gamified platform for learning programming with built-in challenges and peer collaboration.',
+  },
+  {
+    id: 'ws-2',
+    title: 'GridPulse: Micro-Grid Load Balancer',
+    status: 'Active Sprint · Recruiting Backend',
+    tags: 'Django · DRF · PostgreSQL',
+    members: '4 Members · 14 Supporters',
+    summary: 'Telemetry ingestion and predictive balancing dashboard for distributed energy nodes.',
+  },
 ];
 
 export function EcosystemWorkbench({ onBookProduct }: EcosystemWorkbenchProps) {
   const [activeId, setActiveId] = useState<ProductId>('office-studio');
-  const [selectedDept, setSelectedDept] = useState<string>('engineering');
+  const [selectedDept, setSelectedDept] = useState<string>('executive');
   const [completedQuests, setCompletedQuests] = useState<Record<string, boolean>>({
     q1: true,
     q2: false,
     q3: false,
   });
-  const [plannerHorizon, setPlannerHorizon] = useState<'today' | 'week'>('today');
+  const [selectedScenarioId, setSelectedScenarioId] = useState<string>('path-01');
+  const [joinedProjects, setJoinedProjects] = useState<Record<string, boolean>>({});
 
   const activeProduct = PRODUCTS.find((p) => p.id === activeId) ?? PRODUCTS[0];
   const currentDept = DEPARTMENTS.find((d) => d.id === selectedDept) ?? DEPARTMENTS[0];
+  const currentScenario =
+    SCENARIO_PATHS.find((s) => s.id === selectedScenarioId) ?? SCENARIO_PATHS[0];
 
   const toggleQuest = (id: string) => {
     setCompletedQuests((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const toggleJoinProject = (id: string) => {
+    setJoinedProjects((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   return (
@@ -149,14 +206,27 @@ export function EcosystemWorkbench({ onBookProduct }: EcosystemWorkbenchProps) {
                 {activeProduct.deploymentModel}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onBookProduct(activeProduct.name)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <span>Request {activeProduct.name} Demo</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </button>
+            <div className="flex items-center gap-2.5">
+              {activeProduct.liveUrl && (
+                <a
+                  href={activeProduct.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-zinc-200 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                >
+                  <span>Open Live</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={() => onBookProduct(activeProduct.name)}
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <span>Request Demo</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </div>
 
@@ -167,10 +237,10 @@ export function EcosystemWorkbench({ onBookProduct }: EcosystemWorkbenchProps) {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h4 className="font-display text-sm font-semibold text-zinc-100">
-                    Company Topology &amp; Agent Routing
+                    Company Spatial Hierarchy &amp; Agent Routing
                   </h4>
                   <p className="text-xs text-zinc-400 mt-0.5">
-                    Select a company department to inspect agent policies and escalation gates.
+                    Inspect suite-level AI agents and CAD/3D spatial boundaries across a company entity.
                   </p>
                 </div>
                 <div className="flex items-center gap-1 bg-zinc-950 p-1 rounded-lg border border-zinc-800">
@@ -215,7 +285,7 @@ export function EcosystemWorkbench({ onBookProduct }: EcosystemWorkbenchProps) {
                   ))}
                 </div>
                 <div className="px-4 py-3 bg-zinc-950/70 border-t border-zinc-800/80 text-xs text-zinc-400">
-                  Guardrail: <span className="text-zinc-200">{currentDept.routingRule}</span>
+                  Spatial Policy: <span className="text-zinc-200">{currentDept.routingRule}</span>
                 </div>
               </div>
             </div>
@@ -286,129 +356,115 @@ export function EcosystemWorkbench({ onBookProduct }: EcosystemWorkbenchProps) {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h4 className="font-display text-sm font-semibold text-zinc-100">
-                    Energy-Calibrated Schedule
+                    Life Decision Scenario Simulator
                   </h4>
                   <p className="text-xs text-zinc-400 mt-0.5">
-                    Protected focus blocks balanced against cognitive recovery.
+                    Select a scenario target to inspect phased timelines and confidence.
                   </p>
                 </div>
                 <div className="flex items-center gap-1 bg-zinc-950 p-1 rounded-lg border border-zinc-800">
-                  <button
-                    type="button"
-                    onClick={() => setPlannerHorizon('today')}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
-                      plannerHorizon === 'today'
-                        ? 'bg-zinc-800 text-white'
-                        : 'text-zinc-400 hover:text-zinc-200'
-                    }`}
-                  >
-                    Daily Blocks
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPlannerHorizon('week')}
-                    className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
-                      plannerHorizon === 'week'
-                        ? 'bg-zinc-800 text-white'
-                        : 'text-zinc-400 hover:text-zinc-200'
-                    }`}
-                  >
-                    Weekly Capacity
-                  </button>
+                  {SCENARIO_PATHS.map((sc) => (
+                    <button
+                      key={sc.id}
+                      type="button"
+                      onClick={() => setSelectedScenarioId(sc.id)}
+                      className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        selectedScenarioId === sc.id
+                          ? 'bg-zinc-800 text-white'
+                          : 'text-zinc-400 hover:text-zinc-200'
+                      }`}
+                    >
+                      {sc.code}
+                    </button>
+                  ))}
                 </div>
               </div>
 
-              {plannerHorizon === 'today' ? (
-                <div className="border border-zinc-800/90 rounded-xl divide-y divide-zinc-800/70 bg-[#111114]">
-                  {PLANNER_BLOCKS.map((item) => (
-                    <div
-                      key={item.time}
-                      className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
-                    >
-                      <div className="flex items-center gap-4">
-                        <span className="text-xs font-mono tabular-nums text-zinc-400 w-28 shrink-0">
-                          {item.time}
-                        </span>
-                        <div>
-                          <p className="text-sm font-medium text-zinc-100">{item.block}</p>
-                          <p className="text-xs text-zinc-400">{item.horizon}</p>
-                        </div>
-                      </div>
-                      <span className="text-xs text-blue-400">{item.energy}</span>
+              <div className="border border-zinc-800/90 rounded-xl bg-[#111114] p-5 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-zinc-800/70">
+                  <p className="font-display text-base font-semibold text-zinc-50">
+                    {currentScenario.title}
+                  </p>
+                  <span className="text-xs text-zinc-400">{currentScenario.risk}</span>
+                </div>
+
+                <div className="space-y-3">
+                  {currentScenario.phases.map((phase) => (
+                    <div key={phase.span} className="space-y-0.5">
+                      <p className="text-xs font-mono text-blue-400">{phase.span}</p>
+                      <p className="text-sm text-zinc-300 leading-relaxed">{phase.detail}</p>
                     </div>
                   ))}
                 </div>
-              ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div className="p-4 rounded-xl border border-zinc-800/90 bg-[#111114]">
-                    <p className="text-xs text-zinc-400">Deep Work Allocated</p>
-                    <p className="font-display text-2xl font-semibold text-zinc-50 font-mono tabular-nums mt-2">
-                      18.5 hrs
-                    </p>
-                    <p className="text-xs text-zinc-500 mt-1">Protected morning cadence</p>
+
+                <div className="grid grid-cols-3 gap-3 pt-3 border-t border-zinc-800/70">
+                  <div>
+                    <p className="text-xs text-zinc-500">5-Yr Upside</p>
+                    <p className="text-sm font-semibold text-zinc-100 mt-0.5">{currentScenario.upside}</p>
                   </div>
-                  <div className="p-4 rounded-xl border border-zinc-800/90 bg-[#111114]">
-                    <p className="text-xs text-zinc-400">Active Milestones</p>
-                    <p className="font-display text-2xl font-semibold text-zinc-50 font-mono tabular-nums mt-2">
-                      03
+                  <div>
+                    <p className="text-xs text-zinc-500">Transition</p>
+                    <p className="text-sm font-semibold text-zinc-100 font-mono tabular-nums mt-0.5">
+                      {currentScenario.timeline}
                     </p>
-                    <p className="text-xs text-zinc-500 mt-1">Aligned to Q2 objectives</p>
                   </div>
-                  <div className="p-4 rounded-xl border border-zinc-800/90 bg-[#111114]">
-                    <p className="text-xs text-zinc-400">Recovery Buffer</p>
-                    <p className="font-display text-2xl font-semibold text-zinc-50 font-mono tabular-nums mt-2">
-                      24%
+                  <div>
+                    <p className="text-xs text-zinc-500">Confidence</p>
+                    <p className="text-sm font-semibold text-blue-400 font-mono tabular-nums mt-0.5">
+                      {currentScenario.confidence}
                     </p>
-                    <p className="text-xs text-zinc-500 mt-1">Zero back-to-back overload</p>
                   </div>
                 </div>
-              )}
+              </div>
             </div>
           )}
 
-          {activeId === 'neo-financial' && (
+          {activeId === 'workstation' && (
             <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h4 className="font-display text-sm font-semibold text-zinc-100">
-                    Monthly Cashflow Allocation Ledger
-                  </h4>
-                  <p className="text-xs text-zinc-400 mt-0.5">
-                    Sample household allocation model with rolling variance tracking.
-                  </p>
-                </div>
-                <span className="text-xs font-mono tabular-nums text-zinc-300">
-                  Net Inflow · $13,125.00
-                </span>
+              <div>
+                <h4 className="font-display text-sm font-semibold text-zinc-100">
+                  Founder Project Collaboration Board
+                </h4>
+                <p className="text-xs text-zinc-400 mt-0.5">
+                  Explore active early-stage ideas and toggle contributor interest.
+                </p>
               </div>
 
-              <div className="border border-zinc-800/90 rounded-xl overflow-hidden bg-[#111114]">
-                <table className="w-full text-left border-collapse">
-                  <thead>
-                    <tr className="border-b border-zinc-800/80 text-xs text-zinc-400">
-                      <th className="py-3 px-4 font-medium">Allocation Bucket</th>
-                      <th className="py-3 px-4 font-medium text-right">Target Share</th>
-                      <th className="py-3 px-4 font-medium text-right">Monthly Amount</th>
-                      <th className="py-3 px-4 font-medium text-right">MoM Delta</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-zinc-800/70 text-sm">
-                    {LEDGER_ALLOCATIONS.map((row) => (
-                      <tr key={row.category}>
-                        <td className="py-3 px-4 text-zinc-100 font-medium">{row.category}</td>
-                        <td className="py-3 px-4 text-right font-mono tabular-nums text-zinc-300">
-                          {row.ratio}
-                        </td>
-                        <td className="py-3 px-4 text-right font-mono tabular-nums text-zinc-100">
-                          {row.monthly}
-                        </td>
-                        <td className="py-3 px-4 text-right font-mono tabular-nums text-blue-400">
-                          {row.delta}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div className="space-y-3">
+                {WORKSTATION_PROJECTS.map((proj) => {
+                  const joined = Boolean(joinedProjects[proj.id]);
+                  return (
+                    <div
+                      key={proj.id}
+                      className="p-4 rounded-xl border border-zinc-800/90 bg-[#111114] space-y-3"
+                    >
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                        <div className="space-y-1">
+                          <p className="text-xs text-blue-400">{proj.status}</p>
+                          <p className="font-display text-base font-semibold text-zinc-50">
+                            {proj.title}
+                          </p>
+                          <p className="text-xs text-zinc-400">{proj.summary}</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => toggleJoinProject(proj.id)}
+                          className={`px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                            joined
+                              ? 'bg-blue-600 text-white'
+                              : 'bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700'
+                          }`}
+                        >
+                          {joined ? 'Requested to Join' : 'Join Project'}
+                        </button>
+                      </div>
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-800/70 text-xs text-zinc-500">
+                        <span>{proj.tags}</span>
+                        <span className="font-mono tabular-nums text-zinc-400">{proj.members}</span>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}

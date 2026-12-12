@@ -6,8 +6,10 @@ import {
   Clock,
   Loader2,
   Mail,
+  Phone,
   Trash2,
 } from 'lucide-react';
+import { CONTACT_INFO } from '../data/arshData';
 
 interface BookingSectionProps {
   preselectedTopic: string;
@@ -54,6 +56,7 @@ const TOPIC_OPTIONS = [
   'Office.Studio (Company Agent Orchestration)',
   'Curiosity.Box (Gamified Learning)',
   'ArshMind (AI Life Planner)',
+  'Workstation (Founder Collaboration)',
   'Neo Financial Planner',
   'Dedicated Engineering Retainer',
   'Partnership / General Inquiry',
@@ -278,7 +281,7 @@ export function BookingSection({ preselectedTopic, onOpenLegal }: BookingSection
         record.date ? `Preferred Slot: ${record.date} at ${record.timeSlot} (${record.timezone})\n` : ''
       }\nSummary:\n${record.notes}`
     );
-    return `mailto:hello@arsh.io?subject=${subject}&body=${body}`;
+    return `mailto:${CONTACT_INFO.email}?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -306,15 +309,45 @@ export function BookingSection({ preselectedTopic, onOpenLegal }: BookingSection
             </div>
 
             <div className="border-t border-zinc-800/80 pt-6 space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <p className="text-xs text-zinc-500">Direct Email</p>
+                  <a
+                    href={`mailto:${CONTACT_INFO.email}`}
+                    className="inline-flex items-center gap-2 text-sm font-medium text-zinc-200 hover:text-white mt-1 transition-colors"
+                  >
+                    <Mail className="w-4 h-4 text-blue-400 shrink-0" />
+                    <span className="truncate">{CONTACT_INFO.email}</span>
+                  </a>
+                </div>
+                <div>
+                  <p className="text-xs text-zinc-500">Phone</p>
+                  <a
+                    href={CONTACT_INFO.phoneHref}
+                    className="inline-flex items-center gap-2 text-sm font-medium text-zinc-200 hover:text-white mt-1 font-mono tabular-nums transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-blue-400 shrink-0" />
+                    <span>{CONTACT_INFO.phoneDisplay}</span>
+                  </a>
+                </div>
+              </div>
+
               <div>
-                <p className="text-xs text-zinc-500">Direct Desk</p>
-                <a
-                  href="mailto:hello@arsh.io"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-zinc-200 hover:text-white mt-1 transition-colors"
-                >
-                  <Mail className="w-4 h-4 text-blue-400" />
-                  <span>hello@arsh.io</span>
-                </a>
+                <p className="text-xs text-zinc-500 mb-2">Social Channels</p>
+                <div className="flex flex-wrap items-center gap-4 text-sm text-zinc-300">
+                  {CONTACT_INFO.socials.map((soc) => (
+                    <a
+                      key={soc.label}
+                      href={soc.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 hover:text-white transition-colors"
+                    >
+                      <span>{soc.label}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500" />
+                    </a>
+                  ))}
+                </div>
               </div>
 
               <div className="grid grid-cols-2 gap-6 pt-2">

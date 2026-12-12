@@ -2,7 +2,13 @@ export type ProductId =
   | 'curiosity-box'
   | 'office-studio'
   | 'arsh-mind'
-  | 'neo-financial';
+  | 'workstation';
+
+export interface ProductImage {
+  src: string;
+  alt: string;
+  caption: string;
+}
 
 export interface ProductItem {
   id: ProductId;
@@ -12,8 +18,10 @@ export interface ProductItem {
   audience: string;
   tagline: string;
   description: string;
-  image: string;
-  imageAlt: string;
+  images: ProductImage[];
+  liveUrl?: string;
+  githubUrl?: string;
+  techStack: string[];
   capabilities: string[];
   architectureSummary: string;
   deploymentModel: string;
@@ -21,11 +29,25 @@ export interface ProductItem {
   featuredSpan?: boolean;
 }
 
+export interface VentureLabItem {
+  id: string;
+  index: string;
+  name: string;
+  category: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  stack: string[];
+  liveUrl?: string;
+  githubUrl?: string;
+}
+
 export interface ServiceOffering {
   index: string;
   title: string;
   cadence: string;
   summary: string;
+  stack: string[];
   deliverables: string[];
 }
 
@@ -38,6 +60,17 @@ export interface LegalSection {
 const withBase = (path: string) =>
   `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
 
+export const CONTACT_INFO = {
+  email: 'testingnewold@gmail.com',
+  phoneDisplay: '8004461014',
+  phoneHref: 'tel:8004461014',
+  socials: [
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/login' },
+    { label: 'X (Twitter)', href: 'https://x.com/i/flow/login' },
+    { label: 'Instagram', href: 'https://www.instagram.com/accounts/login/' },
+  ],
+};
+
 export const HERO_MEDIA = {
   src: withBase('src/assets/images/arsh_hero_studio_1796983774364.jpg'),
   alt: 'Arsh.io software engineering studio and architectural workspace at dusk',
@@ -46,8 +79,8 @@ export const HERO_MEDIA = {
 export const GROUP_HIGHLIGHTS = [
   {
     value: '04',
-    label: 'Proprietary Products',
-    detail: 'Learning, orchestration, planning, and personal finance',
+    label: 'Core Products',
+    detail: '3D orchestration, learning quests, scenario planning, and founder collaboration',
   },
   {
     value: '45 Days',
@@ -55,14 +88,14 @@ export const GROUP_HIGHLIGHTS = [
     detail: 'Structured scope-to-production engineering cadence',
   },
   {
-    value: 'Company-Wise',
-    label: 'Agent Topology',
-    detail: 'Department-level workflows configured with guardrails',
+    value: '3D + AI',
+    label: 'Spatial & Agent Systems',
+    detail: 'WebGL workspaces combined with deterministic agent workflows',
   },
   {
-    value: 'Direct',
-    label: 'Partner Advisory',
-    detail: 'Senior engineering leadership from blueprint to launch',
+    value: 'Full-Stack',
+    label: 'Production Delivery',
+    detail: 'React, Three.js, Django, PostgreSQL, Firebase, and Odoo',
   },
 ];
 
@@ -71,25 +104,53 @@ export const PRODUCTS: ProductItem[] = [
     id: 'office-studio',
     index: '01',
     name: 'Office.Studio',
-    category: 'Multi-Agent Orchestration',
+    category: 'Multi-Agent 3D Workspace',
     audience: 'Organizations & Operations Teams',
-    tagline: 'Company-wise office architecture and AI agent configuration.',
+    tagline: '2D CAD & 3D WebGL office architecture staffed with company-wise AI agents.',
     description:
-      'Model your organization department by department—assign specialized AI agents to engineering, finance, support, and operations with deterministic handoffs, approval gates, and audit trails.',
-    image: withBase('src/assets/images/office_studio_visual_1796983775337.jpg'),
-    imageAlt: 'Isometric architectural scale model of Office.Studio interconnected department hubs',
+      'Build your company entity, lay out multi-suite office floors in 2D floor-polygon CAD and an interactive 3D WebGL playground, and configure AI employee agents per office with integrated accounting and PDF invoicing.',
+    images: [
+      {
+        src: withBase('assets/aistudio/office-studio_3cfbe824.png'),
+        alt: 'Office.Studio 3D WebGL workspace showing company hierarchy, spatial views, and executive suite',
+        caption: '3D WebGL Playground & Spatial Suite',
+      },
+      {
+        src: withBase('assets/aistudio/office.studio.ws___Enterprise_Spatial_Architecture___3D_Matrix__2__209df048.png'),
+        alt: 'Office.Studio 3D playground with asset catalog, room specs, and night lighting mode',
+        caption: 'Asset Catalog, Room Specs & Lighting',
+      },
+      {
+        src: withBase('assets/aistudio/office.studio.ws___Enterprise_Spatial_Architecture___3D_Matrix_315f2dc3.png'),
+        alt: 'Office.Studio platform landing matrix showcasing 3D spatial architecture and GAAP runway projections',
+        caption: 'Enterprise Spatial Matrix Overview',
+      },
+      {
+        src: withBase('assets/aistudio/office.studio.ws___Enterprise_Spatial_Architecture___3D_Matrix__3__d9a9627f.png'),
+        alt: 'Office.Studio company profile configuration modal with legal registration and tax fields',
+        caption: 'Company Profile & Legal Entity Setup',
+      },
+      {
+        src: withBase('assets/aistudio/office.studio.ws___Enterprise_Spatial_Architecture___3D_Matrix__1__4b8a29e7.png'),
+        alt: 'Office.Studio spawn new office agent modal with hierarchy level and accounting controller toggle',
+        caption: 'Per-Office AI Agent & Controller Config',
+      },
+    ],
+    liveUrl: 'https://xaveriacave.github.io/OfficeStudio/',
+    githubUrl: 'https://github.com/XaveriaCave/OfficeStudio',
+    techStack: ['React', 'Three.js', 'TypeScript', 'Tailwind CSS', 'Express', '@google/genai', 'jsPDF'],
     capabilities: [
-      'Visual office floorplan mapping teams, roles, and agent desks',
-      'Company-wise policy inheritance and tool-access permissions',
-      'Human-in-the-loop escalation queues for high-impact actions',
+      '3D WebGL playground with drag-and-drop furniture, Daylight/Sunset/Night lighting, and Smart Cutaway views',
+      '2D floor-polygon CAD studio with live Split 2D + 3D editing and Company/Campus hierarchy trees',
+      'Per-office AI employee agent configuration paired with department accounting and PDF invoice generation',
     ],
     architectureSummary:
-      'Office.Studio separates organizational context from individual agent prompts. Every department maintains its own memory vault, tool connectors, and escalation thresholds while sharing a unified cross-company routing bus.',
-    deploymentModel: 'Dedicated Cloud VPC or Managed Enterprise Tenant',
+      'Office.Studio unifies spatial company modeling with multi-agent orchestration. Teams map physical or virtual suites in 2D CAD / 3D WebGL while assigning scoped AI agents, permissions, and accounting workflows to each office entity.',
+    deploymentModel: 'Web Studio · Dedicated or Managed Cloud Workspace',
     keyOutcomes: [
-      { label: 'Department Isolation', value: 'Role-Scoped' },
-      { label: 'Approval Routing', value: 'Deterministic' },
-      { label: 'Audit Coverage', value: '100% Logged' },
+      { label: 'Spatial Engine', value: '2D CAD + 3D WebGL' },
+      { label: 'Agent Scope', value: 'Per-Office & Role' },
+      { label: 'Financials', value: 'Accounting + PDF' },
     ],
     featuredSpan: true,
   },
@@ -99,113 +160,241 @@ export const PRODUCTS: ProductItem[] = [
     name: 'Curiosity.Box',
     category: 'Gamified Learning Platform',
     audience: 'Learners, Cohorts & Institutions',
-    tagline: 'Structured mastery quests that turn complex subjects into daily momentum.',
+    tagline: 'Structured mastery quests that turn complex technical subjects into interactive practice.',
     description:
-      'An interactive learning platform built around progressive challenges, visual skill trees, and rapid feedback loops so technical and foundational concepts stick through active practice.',
-    image: withBase('src/assets/images/curiosity_box_visual_1796983775384.jpg'),
-    imageAlt: 'Tactile matte black and amber geometric puzzle modules representing Curiosity.Box',
+      'An interactive learning platform built around progressive challenges, visual skill trees, and hands-on simulation sandboxes so learners build durable mastery through active problem solving rather than passive reading.',
+    images: [
+      {
+        src: withBase('assets/aistudio/Curiousity_Box.io___Visual_Learning_Tracks___AI_Quizzes__1__cfdd1f58.png'),
+        alt: 'Curiosity.Box dark mode dashboard showing visual engineering tracks, XP, daily streak, and room coins',
+        caption: 'Visual Engineering Tracks & Progress Snapshot',
+      },
+      {
+        src: withBase('assets/aistudio/Curiousity_Box.io___Visual_Learning_Tracks___AI_Quizzes__4__7f386a52.png'),
+        alt: 'Curiosity.Box courses and tracks grid covering DBMS, Computer Networking, System Design, and Big Data',
+        caption: 'Curated Courses, Cheat Sheets & Track Quizzes',
+      },
+      {
+        src: withBase('assets/aistudio/Curiousity_Box.io___Visual_Learning_Tracks___AI_Quizzes__3__e16be964.png'),
+        alt: 'Curiosity.Box active curriculum view with format filters for mindmaps, GIFs, memes, and Gemini AI quizzes',
+        caption: 'Visual Feed, Mindmaps & Track AI Quizzes',
+      },
+      {
+        src: withBase('assets/aistudio/Curiousity_Box.io___Visual_Learning_Tracks___AI_Quizzes__2__e1be05b3.png'),
+        alt: 'Curiosity.Box interactive 3D My Room study environment with decor shop and streak unlocks',
+        caption: 'Interactive 3D Study Room & Streak Unlocks',
+      },
+      {
+        src: withBase('assets/aistudio/Curiousity_Box.io___Visual_Learning_Tracks___AI_Quizzes_77af2fa8.png'),
+        alt: 'Curiosity.Box light theme workspace with quick actions for AI Quiz, Decor Shop, and Desk Notes',
+        caption: 'Light Theme & Quick Study Actions',
+      },
+    ],
+    techStack: ['TypeScript', 'React', 'Tailwind CSS', 'Interactive Sandboxes', 'AI Content Engine'],
     capabilities: [
-      'Modular challenge decks with branching mastery paths',
-      'Cohort leaderboards, peer streaks, and spaced-review intervals',
-      'Interactive sandboxes that test comprehension instead of passive reading',
+      'Modular challenge decks with branching mastery paths and spaced-review intervals',
+      'Interactive visual classrooms and simulation sandboxes for hands-on testing',
+      'Cohort progress tracking, streaks, and adaptive difficulty calibration',
     ],
     architectureSummary:
-      'Built on an adaptive mastery engine that calibrates problem difficulty after every completed module, balancing short 8-minute daily sessions with deeper weekend synthesis projects.',
+      'Built on an adaptive mastery engine that pairs concise daily quests with interactive visual sandboxes, calibrating problem difficulty after each completed module.',
     deploymentModel: 'Web Platform & Institutional Cohort Portals',
     keyOutcomes: [
       { label: 'Session Format', value: '8–12 Min Quests' },
       { label: 'Progression', value: 'Skill-Tree Mastery' },
-      { label: 'Cohort Mode', value: 'Live & Async' },
+      { label: 'Format', value: 'Interactive Labs' },
     ],
   },
   {
     id: 'arsh-mind',
     index: '03',
     name: 'ArshMind',
-    category: 'AI Life Planner',
+    category: 'AI Life & Scenario Planner',
     audience: 'Founders, Builders & Individuals',
-    tagline: 'Calm daily scheduling aligned to energy, priorities, and long-term horizons.',
+    tagline: 'Model multi-year life decisions, career transitions, and daily execution paths.',
     description:
-      'An intelligent personal operating system that translates multi-quarter ambitions into realistic weekly blocks, adapting dynamically when meetings shift or energy dips.',
-    image: withBase('src/assets/images/arshmind_visual_1796983775718.jpg'),
-    imageAlt: 'Minimalist journal, brass compass, and monochrome monolith timepiece representing ArshMind',
+      'An AI decision and life planning engine that lets you explore career, venture, and personal scenarios side by side—mapping 1–4 year transition timelines, viability scores, and milestone execution powered by Gemini AI and RAG.',
+    images: [
+      {
+        src: withBase('assets/aistudio/ArshMind__1__0cd43576.png'),
+        alt: 'ArshMind scenario engine comparing Upskill and Switch against Stay and Optimize with 5-year yield and retained delta metrics',
+        caption: 'Scenario Engine & 5Y Yield Modeling',
+      },
+      {
+        src: withBase('assets/aistudio/ArshMind__2__a27a5050.png'),
+        alt: 'ArshMind Action Plan view with Phase I milestones, category filters, and active vector controls',
+        caption: 'Phased Action Plan & Milestone Tracking',
+      },
+      {
+        src: withBase('assets/aistudio/arshmind-preview_d261b706.png'),
+        alt: 'ArshMind path viability simulation interface comparing multi-year career and venture life paths',
+        caption: 'Path Comparison & Viability Matrix',
+      },
+    ],
+    liveUrl: 'https://arshmind2.web.app/',
+    githubUrl: 'https://github.com/XaveriaCave/arshMind',
+    techStack: ['Firebase', 'Firestore', 'Node.js', 'Render', 'Gemini AI', 'RAG', 'Dodo Payments'],
     capabilities: [
-      'Horizon mapping from annual goals down to protected deep-work blocks',
-      'Context-aware rescheduling that protects recovery and non-negotiables',
-      'Daily morning brief and evening closure reflection synthesis',
+      'Scenario simulation engine comparing paths like career switches, launching a venture, or relocating',
+      'Phased multi-year transition roadmaps with 5-year upside, timeline ranges, and viability scoring',
+      'Production auth, checkout, and webhook tracking via Firebase Admin SDK and Dodo Payments',
     ],
     architectureSummary:
-      'ArshMind models time, cognitive load, and recurring commitments as constraints rather than an endless to-do list, ensuring your calendar reflects actual capacity.',
-    deploymentModel: 'Cross-Device Web & Mobile Companion',
+      'ArshMind pairs retrieval-augmented Gemini reasoning with structured multi-horizon simulation models, hosted on Firebase with a Node.js backend on Render and Dodo Payments billing.',
+    deploymentModel: 'Firebase Web App + Render Node.js Backend',
     keyOutcomes: [
-      { label: 'Planning Layers', value: 'Daily to Annual' },
-      { label: 'Calendar Sync', value: 'Two-Way Real-Time' },
-      { label: 'Review Cadence', value: 'Morning & Evening' },
+      { label: 'Decision Engine', value: 'Scenario Matrix' },
+      { label: 'AI Stack', value: 'Gemini + RAG' },
+      { label: 'Billing', value: 'Dodo Payments' },
     ],
   },
   {
-    id: 'neo-financial',
+    id: 'workstation',
     index: '04',
-    name: 'Neo Financial Planner',
-    category: 'Personal Finance & Ledger',
-    audience: 'Individuals & Household Portfolios',
-    tagline: 'Clear cashflow tracking, allocation targets, and recurring spend intelligence.',
+    name: 'Workstation',
+    category: 'Founder Collaboration Platform',
+    audience: 'Founders, Builders & Contributors',
+    tagline: 'Turn early ideas into active collaborative projects with teams, thoughts, and AI workers.',
     description:
-      'A disciplined personal finance manager engineered for total ledger clarity—monitor multi-account cashflow, runway reserves, recurring obligations, and goal-based savings in one view.',
-    image: withBase('src/assets/images/neo_finance_visual_1796983776075.jpg'),
-    imageAlt: 'Milled titanium ascending bar blocks beside an optical glass prism representing Neo Financial Planner',
+      'A collaborative build workspace where founders publish product concepts, recruit technical contributors, organize team roles, and move ideas from initial validation to active shipping milestones.',
+    images: [
+      {
+        src: withBase('assets/aistudio/Explore_-_Workstation_Hub_829e94c5.png'),
+        alt: 'Workstation Hub explore view with venture discovery feed, filters, and collaboration sidebar',
+        caption: 'Explore Hub — Ventures & Collaborators',
+      },
+      {
+        src: withBase('assets/aistudio/AI_Workers_-_Workstation_Hub__1__8387b957.png'),
+        alt: 'Workstation Hub AI Workers directory and live chat workspace featuring AI Analyst, Coder, Designer, Marketer, and Researcher',
+        caption: 'AI Workers Directory & Research Chat',
+      },
+      {
+        src: withBase('assets/aistudio/AI_Workers_-_Workstation_Hub_275e72ab.png'),
+        alt: 'Workstation Hub AI Workers tools panel with Code Generator, Data Analyzer, Content Writer, Image Generator, and API Tester',
+        caption: 'AI Worker Execution Tools Suite',
+      },
+      {
+        src: withBase('assets/aistudio/workstation-preview_88fa9845.png'),
+        alt: 'Workstation founder collaboration project page showing team members and contributors',
+        caption: 'Project Workspace & Contributor Roles',
+      },
+      {
+        src: withBase('assets/aistudio/CarbonTrace__Climate_impact_API_-_Workstation_Hub_b0e3bf81.png'),
+        alt: 'CarbonTrace Climate impact API project detail view inside Workstation Hub with discussion and team card',
+        caption: 'Venture Detail, Team & Discussion',
+      },
+    ],
+    liveUrl: 'https://adarshmsd1.pythonanywhere.com/',
+    githubUrl: 'https://github.com/XaveriaCave/Workstation',
+    techStack: ['Django', 'DRF', 'PostgreSQL', 'Tailwind CSS'],
     capabilities: [
-      'Unified income, expense, and net-worth ledger with tabular precision',
-      'Automated recurring commitment detection and variance alerts',
-      'Scenario modeling for major purchases, reserves, and savings milestones',
+      'Structured project hubs with status tracking, open contributor discovery, and supporter counts',
+      'Built-in Network, Thoughts feed, and AI Workers workspace tabs for execution coordination',
+      'DRF-powered REST APIs, authentication, and PostgreSQL relational team management',
     ],
     architectureSummary:
-      'Designed around double-entry accuracy and zero visual noise, Neo Financial Planner turns fragmented account statements into clear monthly allocation ratios and forward cashflow projections.',
-    deploymentModel: 'Encrypted Cloud & Private Export Ledger',
+      'Workstation combines Django REST Framework and PostgreSQL on the backend with a focused collaboration interface so founders can recruit contributors and manage project execution in one place.',
+    deploymentModel: 'Django + PostgreSQL Web Platform',
     keyOutcomes: [
-      { label: 'Cashflow Clarity', value: 'Monthly & Rolling' },
-      { label: 'Ledger Integrity', value: 'Double-Entry' },
-      { label: 'Data Portability', value: 'CSV / JSON Export' },
+      { label: 'API Layer', value: 'Django DRF' },
+      { label: 'Database', value: 'PostgreSQL' },
+      { label: 'Workflow', value: 'Idea to Team' },
     ],
     featuredSpan: true,
+  },
+];
+
+export const VENTURE_LABS: VentureLabItem[] = [
+  {
+    id: 'pacific-mind-teams',
+    index: '01',
+    name: 'Pacific Mind Teams',
+    category: '3D Multi-Agent Swarm',
+    description:
+      '3D isometric agent workspace running a Supervisor, Writer, Auditor, and Publisher delegation loop backed by Gemini, RAG, and VectorDB.',
+    image: withBase('assets/aistudio/pacific-mind-teams_b5c2bd77.png'),
+    imageAlt: 'Pacific Mind Teams 3D isometric multi-agent swarm workspace and pod studio',
+    stack: ['React', 'Three.js', 'TypeScript', '@google/genai', 'RAG', 'LangFlow'],
+    liveUrl: 'https://xaveriacave.github.io/Pacific-Mind-Teams',
+    githubUrl: 'https://github.com/XaveriaCave/Pacific-Mind-Teams',
+  },
+  {
+    id: 'arshcorp',
+    index: '02',
+    name: 'ArshCorp',
+    category: 'Business Simulation Game',
+    description:
+      'Real-time business strategy game combining property acquisition, building upgrade ladders, banking loans, mortgaging, and stock market mechanics.',
+    image: withBase('assets/aistudio/arshcorp-preview_c455e2a5.png'),
+    imageAlt: 'ArshCorp business simulation grid with portfolio stats and asset upgrade ladder',
+    stack: ['TypeScript', 'Firebase Auth', 'Firestore'],
+    liveUrl: 'https://arshcorp-97b15.web.app/',
+    githubUrl: 'https://github.com/XaveriaCave/ArshCorp',
+  },
+  {
+    id: 'neo-financial',
+    index: '03',
+    name: 'Neo Financial Planner',
+    category: 'Personal Finance & Allocations',
+    description:
+      'Interactive financial allocations and return compounding engine tracking total income, monthly expenses, net savings rate, multi-asset portfolio totals, and real-time category budget alerts.',
+    image: withBase('assets/aistudio/nfp_6dc3ecc2.png'),
+    imageAlt: 'Neo Financial Planner dashboard displaying income, net savings, portfolio, and budget alerts',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Compounding Engine'],
   },
 ];
 
 export const SERVICES: ServiceOffering[] = [
   {
     index: '01',
-    title: 'Rapid Product Launchpad',
-    cadence: '45-Day Delivery Sprint',
+    title: '3D Spatial & Interactive WebGL Systems',
+    cadence: '4–6 Week Build Sprint',
     summary:
-      'From validated product specification to production web or mobile software. Ideal for founders and business units launching new digital products without assembling a full department from scratch.',
+      'Custom browser-based 3D environments, 2D floorplan CAD editors, and interactive visual sandboxes built for architectural planning, simulation, and product visualization.',
+    stack: ['React', 'Three.js', 'TypeScript', '2D CAD', 'WebGL', 'Tailwind CSS'],
     deliverables: [
-      'Product architecture, data model, and UI system specification',
-      'Full-stack production build with authentication, billing, and telemetry',
-      'Deployment pipeline, documentation, and post-launch handover',
+      'Split 2D CAD and 3D WebGL viewports with orbit, pan, and cutaway controls',
+      'Drag-and-drop asset placement, lighting states, and custom scene serialization',
+      '60fps browser rendering tuned for desktop and modern mobile viewports',
     ],
   },
   {
     index: '02',
-    title: 'Enterprise Agent & Office Orchestration',
+    title: 'Applied AI & Multi-Agent Orchestration',
     cadence: '4–8 Week Implementation',
     summary:
-      'Custom Office.Studio deployments and tailored multi-agent pipelines wired directly into your internal CRMs, ERP databases, knowledge bases, and approval workflows.',
+      'Production multi-agent workspaces and domain-grounded AI pipelines modeled on Office.Studio and Pacific Mind Teams—with explicit delegation loops, RAG grounding, and safety cutoffs.',
+    stack: ['@google/genai', 'Gemini', 'RAG', 'VectorDB', 'LangFlow', 'Transformers'],
     deliverables: [
-      'Department workflow audit and human-in-the-loop boundary mapping',
-      'Tool integrations with role-based permissions and audit logging',
-      'Evaluation benchmarks to measure accuracy and latency before rollout',
+      'Supervisor, specialist, and auditor agent routing with deterministic handoffs',
+      'Retrieval-augmented knowledge grounding over internal documents and schemas',
+      'Human-in-the-loop approval gates, turn limits, and structured output validation',
     ],
   },
   {
     index: '03',
-    title: 'Dedicated Product Engineering',
-    cadence: 'Ongoing Quarterly Retainer',
+    title: 'Full-Stack Platforms, Payments & Cloud',
+    cadence: '45-Day Product Launchpad',
     summary:
-      'Embedded senior engineering and product design capacity operating as an extension of your core team to ship high-stakes features, modernize legacy platforms, and sustain velocity.',
+      'End-to-end web application delivery taking new products from architecture to live production—including authentication, REST APIs, relational/cloud databases, and payment webhooks.',
+    stack: ['Django / DRF', 'Node.js / Express', 'PostgreSQL', 'MongoDB', 'Firebase', 'Dodo Payments', 'AWS'],
     deliverables: [
-      'Weekly production releases with transparent sprint demos',
-      'Performance optimization, security hardening, and test coverage',
-      'Direct Slack and architectural review access with Arsh.io principals',
+      'Production frontend paired with Django DRF or Node/Express backend services',
+      'Checkout flows, subscription status tracking, and verified webhook pipelines',
+      'Deployment on AWS, Render, Firebase, or static edge with clean CI/CD',
+    ],
+  },
+  {
+    index: '04',
+    title: 'Enterprise ERP & Data Intelligence',
+    cadence: 'Custom Scope or Retainer',
+    summary:
+      'Deep Odoo module development, high-throughput relational data connectors, and executive BI pipelines built for operational teams.',
+    stack: ['Odoo ORM', 'Odoo Owl', 'QWeb', 'Python', 'Power BI', 'Tableau'],
+    deliverables: [
+      'Full-stack Odoo customization across ORM models, Owl components, and QWeb views',
+      'High-speed Python + PostgreSQL data ingestion and synchronization connectors',
+      'Automated SQL transformation pipelines feeding real-time Power BI / Tableau dashboards',
     ],
   },
 ];
@@ -216,12 +405,12 @@ export const PROOF_METRICS = [
     context: 'Standard MVP to production launch window',
   },
   {
-    metric: '4 Live Platforms',
-    context: 'Owned and operated under the Arsh.io product group',
+    metric: '7 Live Builds',
+    context: 'Products & labs operated across the Arsh.io ecosystem',
   },
   {
-    metric: '99.95%',
-    context: 'Target service availability across managed cloud tenants',
+    metric: '2D + 3D + AI',
+    context: 'Full-stack spatial, agentic, and transactional architecture',
   },
   {
     metric: '24 Hours',
@@ -238,7 +427,7 @@ export const APPROACH_PRINCIPLES = [
   {
     index: '02',
     title: 'Deterministic Guardrails Around AI',
-    body: 'Whether orchestrating company agents in Office.Studio or scheduling deep work in ArshMind, probabilistic models stay bounded by explicit rules and user control.',
+    body: 'Whether orchestrating company agents in Office.Studio or modeling decisions in ArshMind, probabilistic models stay bounded by explicit rules and user control.',
   },
   {
     index: '03',
@@ -252,7 +441,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
     id: 'acceptance',
     heading: '1. Scope & Acceptance of Terms',
     paragraphs: [
-      'These Terms and Conditions ("Terms") govern your access to and use of the Arsh.io parent website, advisory and software engineering services, and the suite of proprietary products operated by Arsh.io ("Arsh.io", "we", "us"), including Curiosity.Box, Office.Studio, ArshMind, and Neo Financial Planner.',
+      'These Terms and Conditions ("Terms") govern your access to and use of the Arsh.io parent website, advisory and software engineering services, and the suite of proprietary products operated by Arsh.io ("Arsh.io", "we", "us"), including Office.Studio, Curiosity.Box, ArshMind, Workstation, and Neo Financial Planner.',
       'By accessing our websites, scheduling a consultation, commissioning engineering services, or creating an account on any Arsh.io product, you agree to be bound by these Terms. Where a separate Master Services Agreement (MSA) or Enterprise License Agreement is executed in writing, that signed agreement takes precedence for the covered engagement.',
     ],
   },
@@ -260,10 +449,10 @@ export const TERMS_SECTIONS: LegalSection[] = [
     id: 'ecosystem',
     heading: '2. Product Ecosystem Terms',
     paragraphs: [
-      'Curiosity.Box: Educational content, skill trees, and cohort analytics are provided for structured learning. Institutional administrators are responsible for managing cohort member access within their licensed seat limits.',
       'Office.Studio: Organizations configuring company-wise offices and AI agents retain full responsibility for internal permissions, API credentials connected to third-party tools, and human review of automated external actions.',
-      'ArshMind: Planning recommendations, schedule adjustments, and daily syntheses are productivity aids and do not constitute medical, psychological, or professional advisory services.',
-      'Neo Financial Planner: Cashflow summaries, allocation ratios, and financial projections are informational tools derived from data you enter or connect. Arsh.io does not provide regulated investment, tax, or legal advice.',
+      'Curiosity.Box: Educational content, skill trees, and cohort analytics are provided for structured learning. Institutional administrators are responsible for managing cohort member access within their licensed seat limits.',
+      'ArshMind: Scenario simulations, transition projections, and planning recommendations are decision-support aids and do not constitute medical, psychological, or professional advisory services.',
+      'Workstation & Neo Financial Planner: Project collaboration boards are governed by workspace contributor guidelines, and financial allocation summaries are informational tools only—Arsh.io does not provide regulated investment, tax, or legal advice.',
     ],
   },
   {
@@ -278,7 +467,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
     id: 'ip',
     heading: '4. Intellectual Property',
     paragraphs: [
-      'All proprietary platforms, visual systems, source code, orchestration engines, and trademarks—including Arsh.io, Curiosity.Box, Office.Studio, ArshMind, and Neo Financial Planner—remain the exclusive intellectual property of Arsh.io unless expressly transferred in writing.',
+      'All proprietary platforms, visual systems, source code, orchestration engines, and trademarks—including Arsh.io, Office.Studio, Curiosity.Box, ArshMind, Workstation, and Neo Financial Planner—remain the exclusive intellectual property of Arsh.io unless expressly transferred in writing.',
       'For custom product engineering engagements, assignment of bespoke deliverables upon full payment is governed by the executed MSA/SOW, excluding pre-existing Arsh.io frameworks, starter libraries, and reusable infrastructure modules.',
     ],
   },
@@ -294,7 +483,7 @@ export const TERMS_SECTIONS: LegalSection[] = [
     id: 'governing-law',
     heading: '6. Modifications & Contact',
     paragraphs: [
-      'We may update these Terms periodically to reflect new products, regulatory obligations, or service structures. Material updates will be indicated by the effective date posted at the top of this notice. Questions regarding these Terms may be directed to legal@arsh.io.',
+      'We may update these Terms periodically to reflect new products, regulatory obligations, or service structures. Material updates will be indicated by the effective date posted at the top of this notice. Questions regarding these Terms may be directed to testingnewold@gmail.com.',
     ],
   },
 ];
@@ -305,7 +494,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     heading: '1. Information We Collect',
     paragraphs: [
       'Contact & Booking Details: When you book a discovery call or submit a project inquiry on Arsh.io, we collect your name, work email, organization name, selected product or service track, preferred consultation time, and project summary.',
-      'Account & Product Data: Across Curiosity.Box, Office.Studio, ArshMind, and Neo Financial Planner, we process only the operational inputs required to deliver core functionality—such as learning progress, workspace agent configurations, calendar preferences, or personal ledger entries you supply.',
+      'Account & Product Data: Across Office.Studio, Curiosity.Box, ArshMind, Workstation, and Neo Financial Planner, we process only the operational inputs required to deliver core functionality—such as workspace agent configurations, learning progress, scenario inputs, project listings, or personal ledger entries you supply.',
       'Technical Diagnostics: Essential session tokens, security audit logs, and aggregated performance telemetry necessary to prevent abuse and maintain service reliability.',
     ],
   },
@@ -313,7 +502,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     id: 'usage',
     heading: '2. How We Use Information',
     paragraphs: [
-      'We use submitted information strictly to coordinate requested consultations, deliver contracted engineering services, operate and secure our four software products, and fulfill statutory compliance obligations.',
+      'We use submitted information strictly to coordinate requested consultations, deliver contracted engineering services, operate and secure our software products, and fulfill statutory compliance obligations.',
       'Arsh.io does not sell personal data, financial ledger records, or private organizational agent workflows to third-party data brokers or advertising networks.',
     ],
   },
@@ -322,7 +511,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     heading: '3. AI Processing & Organizational Isolation',
     paragraphs: [
       'In Office.Studio and ArshMind, workspace prompts, department contexts, and planning inputs are processed strictly within isolated tenant boundaries. Enterprise organizational data is never pooled to train public foundation models.',
-      'In Neo Financial Planner, personal ledger entries and account balances are encrypted at rest and in transit, with user-controlled export and deletion capabilities.',
+      'In Neo Financial Planner, personal ledger entries and account balances are protected with user-controlled export and deletion capabilities.',
     ],
   },
   {
@@ -330,7 +519,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     heading: '4. Data Retention & Security',
     paragraphs: [
       'Inquiry and consultation records are retained for active commercial follow-up and deleted upon verified request. Product account data is retained while your workspace remains active and purged within thirty (30) days of verified account closure, subject to mandatory accounting retention laws.',
-      'All endpoints enforce TLS 1.3 encryption in transit, role-based access control internally, and regular infrastructure security reviews.',
+      'All endpoints enforce TLS encryption in transit, role-based access control internally, and regular infrastructure security reviews.',
     ],
   },
   {
@@ -338,7 +527,7 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     heading: '5. Your Rights & Privacy Contact',
     paragraphs: [
       'Depending on your jurisdiction, you have the right to access, correct, export, or request deletion of your personal information, as well as to withdraw consent for non-essential communications.',
-      'To exercise privacy rights or raise a data governance question regarding any Arsh.io product or service, contact our Data Protection Officer at privacy@arsh.io.',
+      'To exercise privacy rights or raise a data governance question regarding any Arsh.io product or service, contact testingnewold@gmail.com.',
     ],
   },
 ];

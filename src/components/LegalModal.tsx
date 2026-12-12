@@ -81,7 +81,7 @@ export function LegalModal({ activeTab, onChangeTab, onClose }: LegalModalProps)
               {activeTab === 'terms' ? 'Terms & Conditions' : 'Privacy Policy'}
             </h2>
             <p className="text-xs text-zinc-400 font-mono tabular-nums">
-              Arsh.io · Effective December 2026 · Applies to Curiosity.Box, Office.Studio, ArshMind &amp; Neo Financial Planner
+              Arsh.io · Effective December 2026 · Applies to Office.Studio, Curiosity.Box, ArshMind, Workstation &amp; Neo Financial Planner
             </p>
           </div>
 
@@ -111,14 +111,10 @@ export function LegalModal({ activeTab, onChangeTab, onClose }: LegalModalProps)
           <span>
             Questions? Write to{' '}
             <a
-              href={
-                activeTab === 'terms'
-                  ? 'mailto:legal@arsh.io'
-                  : 'mailto:privacy@arsh.io'
-              }
+              href="mailto:testingnewold@gmail.com"
               className="text-zinc-200 underline underline-offset-2 hover:text-white"
             >
-              {activeTab === 'terms' ? 'legal@arsh.io' : 'privacy@arsh.io'}
+              testingnewold@gmail.com
             </a>
           </span>
           <button
