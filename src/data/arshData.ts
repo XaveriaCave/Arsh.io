@@ -402,7 +402,7 @@ export const SERVICES: ServiceOffering[] = [
 export const PROOF_METRICS = [
   {
     metric: '45 Days',
-    context: 'Standard MVP to production launch window',
+    context: 'Standard MVP to production launch window, tailored to your scope',
   },
   {
     metric: '7 Live Builds',
