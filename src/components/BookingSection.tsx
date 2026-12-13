@@ -40,9 +40,17 @@ const WEB3FORMS_ACCESS_KEY = (
 
 const RAW_CAL_LINK = (import.meta.env.VITE_CAL_COM_LINK as string | undefined)?.trim();
 
+function normalizeCalUrl(url: string): string {
+  const trimmed = url.trim();
+  if (!trimmed) return '';
+  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+}
+
 function buildCalEmbedUrl(url: string): string {
+  const normalized = normalizeCalUrl(url);
+  if (!normalized) return '';
   try {
-    const parsed = new URL(url);
+    const parsed = new URL(normalized);
     parsed.searchParams.set('embed', 'true');
     parsed.searchParams.set('theme', 'dark');
     return parsed.toString();
@@ -90,6 +98,10 @@ function getUpcomingBusinessDays(
 
 export function BookingSection({ preselectedTopic, onOpenLegal }: BookingSectionProps) {
   const upcomingDays = useMemo(() => getUpcomingBusinessDays(5), []);
+  const calDirectUrl = useMemo(
+    () => (RAW_CAL_LINK ? normalizeCalUrl(RAW_CAL_LINK) : ''),
+    []
+  );
   const calEmbedUrl = useMemo(
     () => (RAW_CAL_LINK ? buildCalEmbedUrl(RAW_CAL_LINK) : ''),
     []
@@ -207,6 +219,7 @@ export function BookingSection({ preselectedTopic, onOpenLegal }: BookingSection
               mode === 'call' ? 'Discovery Call Request' : 'Direct Inquiry'
             }: ${topic}`,
             from_name: 'Arsh.io Website',
+            replyto: trimmedEmail,
             name: trimmedName,
             email: trimmedEmail,
             organization: trimmedOrg,
@@ -459,7 +472,7 @@ export function BookingSection({ preselectedTopic, onOpenLegal }: BookingSection
                     </p>
                   </div>
                   <a
-                    href={RAW_CAL_LINK}
+                    href={calDirectUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-zinc-200 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 rounded-lg transition-colors whitespace-nowrap"

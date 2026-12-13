@@ -474,7 +474,7 @@ export default function App() {
                 className="inline-flex items-center gap-2.5 whitespace-nowrap"
               >
                 <img
-                  src={`${import.meta.env.BASE_URL}assets/aistudio/arsh-app-icon_1c4a96f4.png`}
+                  src={`${import.meta.env.BASE_URL}assets/aistudio/arsh-icon-blue_adfd9f4b.png`}
                   alt=""
                   aria-hidden="true"
                   className="h-7 w-7 rounded-lg object-cover shrink-0"
