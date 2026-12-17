@@ -27,10 +27,10 @@ export function Header({ onOpenLegal, onBookClick }: HeaderProps) {
           className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-sm"
         >
           <img
-            src={`${import.meta.env.BASE_URL}assets/aistudio/arsh-icon-blue_adfd9f4b.png`}
+            src={`${import.meta.env.BASE_URL}assets/aistudio/arsh-mark-zebra-cropped_e5ac5030.png`}
             alt=""
             aria-hidden="true"
-            className="h-7 w-7 rounded-lg object-cover shrink-0"
+            className="h-7 w-7 object-contain shrink-0"
           />
           <span className="inline-flex items-end gap-0.5">
             <img
