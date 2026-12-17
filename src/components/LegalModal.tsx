@@ -42,7 +42,7 @@ export function LegalModal({ activeTab, onChangeTab, onClose }: LegalModalProps)
               onClick={() => onChangeTab('terms')}
               className={`px-4 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === 'terms'
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-emerald-600 text-white'
                   : 'text-zinc-400 hover:text-zinc-100'
               }`}
             >
@@ -53,7 +53,7 @@ export function LegalModal({ activeTab, onChangeTab, onClose }: LegalModalProps)
               onClick={() => onChangeTab('privacy')}
               className={`px-4 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                 activeTab === 'privacy'
-                  ? 'bg-blue-600 text-white'
+                  ? 'bg-emerald-600 text-white'
                   : 'text-zinc-400 hover:text-zinc-100'
               }`}
             >

@@ -68,7 +68,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => scrollToBooking('45-Day Product Launch Sprint')}
-                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                   >
                     <span>Schedule Discovery Call</span>
                     <ArrowRight className="w-4 h-4" />
@@ -123,7 +123,7 @@ export default function App() {
         >
           <div className="max-w-7xl mx-auto px-6">
             <div className="max-w-2xl space-y-3 mb-12">
-              <p className="text-xs font-medium text-blue-400">Product Ecosystem</p>
+              <p className="text-xs font-medium text-emerald-400">Product Ecosystem</p>
               <h2
                 id="products-heading"
                 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-50 text-balance"
@@ -177,7 +177,7 @@ export default function App() {
                             key={cap}
                             className="flex items-start gap-2.5 text-sm text-zinc-300"
                           >
-                            <Check className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
+                            <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                             <span>{cap}</span>
                           </li>
                         ))}
@@ -208,7 +208,7 @@ export default function App() {
                               href={product.liveUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors"
+                              className="inline-flex items-center gap-1 text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors"
                             >
                               <span>Launch Live</span>
                               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -236,7 +236,7 @@ export default function App() {
             {/* Venture Labs / Additional Live Builds */}
             <div className="mt-20 pt-16 border-t border-zinc-800/80">
               <div className="max-w-2xl space-y-3 mb-10">
-                <p className="text-xs font-medium text-blue-400">Venture Labs</p>
+                <p className="text-xs font-medium text-emerald-400">Venture Labs</p>
                 <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-50 text-balance">
                   Additional live builds and experimental systems from Arsh.io Labs.
                 </h3>
@@ -285,7 +285,7 @@ export default function App() {
                             href={lab.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors"
+                            className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors"
                           >
                             <span>Open Live Build</span>
                             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -322,7 +322,7 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-6 space-y-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
               <div className="lg:col-span-8 space-y-3">
-                <p className="text-xs font-medium text-blue-400">
+                <p className="text-xs font-medium text-emerald-400">
                   Custom Engineering Services
                 </p>
                 <h2
@@ -342,7 +342,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => scrollToBooking('45-Day Product Launch Sprint')}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <span>Book a Call to Discuss</span>
                   <ArrowRight className="w-4 h-4" />
@@ -359,7 +359,7 @@ export default function App() {
                 >
                   <div className="lg:col-span-4 space-y-2.5">
                     <div className="flex items-center gap-2.5 text-xs text-zinc-400">
-                      <span className="font-mono tabular-nums text-blue-400">
+                      <span className="font-mono tabular-nums text-emerald-400">
                         {service.index}.
                       </span>
                       <span>{service.cadence}</span>
@@ -381,7 +381,7 @@ export default function App() {
                   <div className="lg:col-span-4 space-y-2.5">
                     {service.deliverables.map((del) => (
                       <div key={del} className="flex items-start gap-2.5 text-sm text-zinc-300">
-                        <Check className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
+                        <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                         <span>{del}</span>
                       </div>
                     ))}
@@ -399,7 +399,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => scrollToBooking('45-Day Product Launch Sprint')}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-400 hover:text-blue-300 transition-colors cursor-pointer self-start sm:self-auto"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer self-start sm:self-auto"
                 >
                   <span>Discuss your requirements</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -428,7 +428,7 @@ export default function App() {
         >
           <div className="max-w-7xl mx-auto px-6">
             <div className="max-w-2xl space-y-3 mb-12">
-              <p className="text-xs font-medium text-blue-400">Operating Approach</p>
+              <p className="text-xs font-medium text-emerald-400">Operating Approach</p>
               <h2
                 id="approach-heading"
                 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-50 text-balance"
@@ -443,7 +443,7 @@ export default function App() {
                   key={principle.index}
                   className="p-6 sm:p-7 rounded-2xl border border-zinc-800/90 bg-[#111114] space-y-3"
                 >
-                  <p className="text-xs font-mono tabular-nums text-blue-400">
+                  <p className="text-xs font-mono tabular-nums text-emerald-400">
                     {principle.index}.
                   </p>
                   <h3 className="font-display text-lg font-semibold text-zinc-50">

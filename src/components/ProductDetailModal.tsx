@@ -96,7 +96,7 @@ export function ProductDetailModal({
             <ul className="space-y-2.5 pt-1">
               {product.capabilities.map((cap) => (
                 <li key={cap} className="flex items-start gap-2.5 text-sm text-zinc-300">
-                  <Check className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
+                  <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <span>{cap}</span>
                 </li>
               ))}
@@ -138,7 +138,7 @@ export function ProductDetailModal({
                   onClose();
                   onBookProduct(product.name);
                 }}
-                className="inline-flex items-center justify-center gap-2 px-5 py-2 text-xs font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2 text-xs font-medium text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>Schedule Walkthrough</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />

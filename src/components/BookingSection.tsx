@@ -308,7 +308,7 @@ export function BookingSection({ preselectedTopic, onOpenLegal }: BookingSection
           {/* Left Column: Context & Direct Contact Info */}
           <div className="lg:col-span-5 space-y-8">
             <div className="space-y-4">
-              <p className="text-xs font-medium text-blue-400">Book &amp; Contact</p>
+              <p className="text-xs font-medium text-emerald-400">Book &amp; Contact</p>
               <h2
                 id="book-heading"
                 className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-50 text-balance"
@@ -329,7 +329,7 @@ export function BookingSection({ preselectedTopic, onOpenLegal }: BookingSection
                     href={`mailto:${CONTACT_INFO.email}`}
                     className="inline-flex items-center gap-2 text-sm font-medium text-zinc-200 hover:text-white mt-1 transition-colors"
                   >
-                    <Mail className="w-4 h-4 text-blue-400 shrink-0" />
+                    <Mail className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span className="truncate">{CONTACT_INFO.email}</span>
                   </a>
                 </div>
@@ -339,7 +339,7 @@ export function BookingSection({ preselectedTopic, onOpenLegal }: BookingSection
                     href={CONTACT_INFO.phoneHref}
                     className="inline-flex items-center gap-2 text-sm font-medium text-zinc-200 hover:text-white mt-1 font-mono tabular-nums transition-colors"
                   >
-                    <Phone className="w-4 h-4 text-blue-400 shrink-0" />
+                    <Phone className="w-4 h-4 text-emerald-400 shrink-0" />
                     <span>{CONTACT_INFO.phoneDisplay}</span>
                   </a>
                 </div>
@@ -394,7 +394,7 @@ export function BookingSection({ preselectedTopic, onOpenLegal }: BookingSection
                       className="py-3 first:pt-1 last:pb-0 flex items-start justify-between gap-3"
                     >
                       <div className="space-y-0.5 min-w-0">
-                        <p className="text-xs font-mono tabular-nums text-blue-400">
+                        <p className="text-xs font-mono tabular-nums text-emerald-400">
                           {item.id} ·{' '}
                           {item.mode === 'call' ? 'Discovery Call' : 'Direct Inquiry'}
                         </p>
@@ -435,7 +435,7 @@ export function BookingSection({ preselectedTopic, onOpenLegal }: BookingSection
                 }}
                 className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                   mode === 'call'
-                    ? 'bg-blue-600 text-white'
+                    ? 'bg-emerald-600 text-white'
                     : 'text-zinc-400 hover:text-zinc-100'
                 }`}
               >
@@ -451,7 +451,7 @@ export function BookingSection({ preselectedTopic, onOpenLegal }: BookingSection
                 }}
                 className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                   mode === 'inquiry'
-                    ? 'bg-blue-600 text-white'
+                    ? 'bg-emerald-600 text-white'
                     : 'text-zinc-400 hover:text-zinc-100'
                 }`}
               >
@@ -494,9 +494,9 @@ export function BookingSection({ preselectedTopic, onOpenLegal }: BookingSection
             ) : latestConfirmation ? (
               <div className="py-6 space-y-6">
                 <div className="flex items-start gap-3.5">
-                  <CheckCircle2 className="w-6 h-6 text-blue-400 shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-6 h-6 text-emerald-400 shrink-0 mt-0.5" />
                   <div className="space-y-1.5">
-                    <p className="text-xs font-mono tabular-nums text-blue-400">
+                    <p className="text-xs font-mono tabular-nums text-emerald-400">
                       Reference {latestConfirmation.id}
                     </p>
                     <h3 className="font-display text-xl font-semibold text-zinc-50">
@@ -556,7 +556,7 @@ export function BookingSection({ preselectedTopic, onOpenLegal }: BookingSection
                   {latestConfirmation.deliveryChannel === 'local' && (
                     <a
                       href={buildMailtoHref(latestConfirmation)}
-                      className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors"
+                      className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg transition-colors"
                     >
                       <Mail className="w-3.5 h-3.5" />
                       <span>Send via Email App</span>
@@ -596,7 +596,7 @@ export function BookingSection({ preselectedTopic, onOpenLegal }: BookingSection
                     id="booking-topic"
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
-                    className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-blue-500 transition-colors"
+                    className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-emerald-500 transition-colors"
                   >
                     {TOPIC_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -626,7 +626,7 @@ export function BookingSection({ preselectedTopic, onOpenLegal }: BookingSection
                               onClick={() => setSelectedDate(day.iso)}
                               className={`p-2.5 rounded-lg border text-left transition-colors cursor-pointer ${
                                 active
-                                  ? 'border-blue-500 bg-blue-600/15 text-white'
+                                  ? 'border-emerald-500 bg-emerald-600/15 text-white'
                                   : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
                               }`}
                             >
@@ -655,7 +655,7 @@ export function BookingSection({ preselectedTopic, onOpenLegal }: BookingSection
                                 onClick={() => setSelectedTime(slot)}
                                 className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-mono tabular-nums transition-colors cursor-pointer ${
                                   active
-                                    ? 'border-blue-500 bg-blue-600/15 text-white'
+                                    ? 'border-emerald-500 bg-emerald-600/15 text-white'
                                     : 'border-zinc-800 bg-zinc-950 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200'
                                 }`}
                               >
@@ -678,7 +678,7 @@ export function BookingSection({ preselectedTopic, onOpenLegal }: BookingSection
                           id="booking-timezone"
                           value={timezone}
                           onChange={(e) => setTimezone(e.target.value)}
-                          className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-blue-500"
+                          className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-emerald-500"
                         >
                           {TIMEZONES.map((tz) => (
                             <option key={tz} value={tz}>
@@ -707,7 +707,7 @@ export function BookingSection({ preselectedTopic, onOpenLegal }: BookingSection
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Aarav Mehta"
-                      className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-blue-500 transition-colors"
+                      className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500 transition-colors"
                     />
                   </div>
                   <div>
@@ -724,7 +724,7 @@ export function BookingSection({ preselectedTopic, onOpenLegal }: BookingSection
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="aarav@company.com"
-                      className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-blue-500 transition-colors"
+                      className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500 transition-colors"
                     />
                   </div>
                 </div>
@@ -742,7 +742,7 @@ export function BookingSection({ preselectedTopic, onOpenLegal }: BookingSection
                     value={organization}
                     onChange={(e) => setOrganization(e.target.value)}
                     placeholder="Organization name"
-                    className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-blue-500 transition-colors"
+                    className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500 transition-colors"
                   />
                 </div>
 
@@ -762,7 +762,7 @@ export function BookingSection({ preselectedTopic, onOpenLegal }: BookingSection
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Share your target product, team size, or launch timeline."
-                    className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-blue-500 transition-colors resize-y"
+                    className="w-full rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-emerald-500 transition-colors resize-y"
                   />
                 </div>
 
@@ -773,7 +773,7 @@ export function BookingSection({ preselectedTopic, onOpenLegal }: BookingSection
                     type="checkbox"
                     checked={acceptedLegal}
                     onChange={(e) => setAcceptedLegal(e.target.checked)}
-                    className="mt-1 h-4 w-4 rounded border-zinc-700 bg-zinc-950 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                    className="mt-1 h-4 w-4 rounded border-zinc-700 bg-zinc-950 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
                   />
                   <label
                     htmlFor="legal-consent"
@@ -815,7 +815,7 @@ export function BookingSection({ preselectedTopic, onOpenLegal }: BookingSection
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-500 disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                   >
                     {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
                     <span>

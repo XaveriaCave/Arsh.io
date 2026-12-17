@@ -78,7 +78,7 @@ export function ProductImageSlider({
       onKeyDown={handleKeyDown}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
-      className="group rounded-xl overflow-hidden border border-zinc-800/80 bg-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+      className="group rounded-xl overflow-hidden border border-zinc-800/80 bg-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
     >
       <div className={`relative ${aspectClassName} overflow-hidden bg-zinc-950`}>
         <div
@@ -103,7 +103,7 @@ export function ProductImageSlider({
               type="button"
               onClick={goPrev}
               aria-label={`Previous ${fallbackTitle} screenshot`}
-              className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-zinc-950/80 hover:bg-zinc-900 border border-zinc-700/80 text-zinc-100 flex items-center justify-center backdrop-blur-sm transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-zinc-950/80 hover:bg-zinc-900 border border-zinc-700/80 text-zinc-100 flex items-center justify-center backdrop-blur-sm transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -111,7 +111,7 @@ export function ProductImageSlider({
               type="button"
               onClick={goNext}
               aria-label={`Next ${fallbackTitle} screenshot`}
-              className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-zinc-950/80 hover:bg-zinc-900 border border-zinc-700/80 text-zinc-100 flex items-center justify-center backdrop-blur-sm transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+              className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-zinc-950/80 hover:bg-zinc-900 border border-zinc-700/80 text-zinc-100 flex items-center justify-center backdrop-blur-sm transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -135,12 +135,12 @@ export function ProductImageSlider({
                     aria-selected={isActive}
                     aria-label={`View screenshot ${idx + 1}: ${item.caption}`}
                     onClick={() => setActiveIndex(idx)}
-                    className="py-1.5 px-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 rounded-sm"
+                    className="py-1.5 px-0.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 rounded-sm"
                   >
                     <span
                       className={`block h-1.5 rounded-full transition-all duration-200 ${
                         isActive
-                          ? 'w-5 bg-blue-500'
+                          ? 'w-5 bg-emerald-500'
                           : 'w-2 bg-zinc-700 hover:bg-zinc-500'
                       }`}
                     />

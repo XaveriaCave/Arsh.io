@@ -24,7 +24,7 @@ export function Header({ onOpenLegal, onBookClick }: HeaderProps) {
         <a
           href="#top"
           aria-label="Arsh.io Home"
-          className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-sm"
+          className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-sm"
         >
           <img
             src={`${import.meta.env.BASE_URL}assets/aistudio/arsh-mark-zebra-cropped_e5ac5030.png`}
@@ -81,7 +81,7 @@ export function Header({ onOpenLegal, onBookClick }: HeaderProps) {
           <button
             type="button"
             onClick={onBookClick}
-            className="hidden md:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+            className="hidden md:inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           >
             Book a Call
           </button>
@@ -139,7 +139,7 @@ export function Header({ onOpenLegal, onBookClick }: HeaderProps) {
                 setMobileOpen(false);
                 onBookClick();
               }}
-              className="w-full py-2.5 px-4 text-sm font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors"
+              className="w-full py-2.5 px-4 text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg transition-colors"
             >
               Book a Call
             </button>

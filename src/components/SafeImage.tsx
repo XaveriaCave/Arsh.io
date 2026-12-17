@@ -25,7 +25,7 @@ export function SafeImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-blue-950/30 border border-zinc-800/80 p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-zinc-900 via-zinc-950 to-emerald-950/30 border border-zinc-800/80 p-6 text-center ${className}`}
       >
         <Layers className="w-7 h-7 text-zinc-500 mb-3" strokeWidth={1.5} />
         {fallbackTitle && (

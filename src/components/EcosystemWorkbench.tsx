@@ -157,9 +157,9 @@ export function EcosystemWorkbench({ onBookProduct }: EcosystemWorkbenchProps) {
                 type="button"
                 aria-selected={isActive}
                 onClick={() => setActiveId(product.id)}
-                className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
                   isActive
-                    ? 'bg-blue-600 text-white'
+                    ? 'bg-emerald-600 text-white'
                     : 'text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900'
                 }`}
               >
@@ -192,7 +192,7 @@ export function EcosystemWorkbench({ onBookProduct }: EcosystemWorkbenchProps) {
             <div className="pt-2 space-y-2.5">
               {activeProduct.capabilities.map((cap) => (
                 <div key={cap} className="flex items-start gap-2.5 text-sm text-zinc-300">
-                  <ChevronRight className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
+                  <ChevronRight className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                   <span>{cap}</span>
                 </div>
               ))}
@@ -221,7 +221,7 @@ export function EcosystemWorkbench({ onBookProduct }: EcosystemWorkbenchProps) {
               <button
                 type="button"
                 onClick={() => onBookProduct(activeProduct.name)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>Request Demo</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -278,7 +278,7 @@ export function EcosystemWorkbench({ onBookProduct }: EcosystemWorkbenchProps) {
                         <p className="text-sm font-medium text-zinc-100">{agent.role}</p>
                         <p className="text-xs text-zinc-400 mt-0.5">{agent.model}</p>
                       </div>
-                      <span className="text-xs font-mono tabular-nums text-blue-400">
+                      <span className="text-xs font-mono tabular-nums text-emerald-400">
                         {agent.mode}
                       </span>
                     </div>
@@ -323,7 +323,7 @@ export function EcosystemWorkbench({ onBookProduct }: EcosystemWorkbenchProps) {
                           <span
                             className={`w-5 h-5 rounded flex items-center justify-center border text-xs transition-colors ${
                               done
-                                ? 'bg-blue-600 border-blue-500 text-white'
+                                ? 'bg-emerald-600 border-emerald-500 text-white'
                                 : 'border-zinc-700 text-transparent'
                             }`}
                           >
@@ -340,7 +340,7 @@ export function EcosystemWorkbench({ onBookProduct }: EcosystemWorkbenchProps) {
                       </div>
                       <div className="mt-3 h-1.5 w-full bg-zinc-900 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-blue-500 transition-all duration-200"
+                          className="h-full bg-emerald-500 transition-all duration-200"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -391,7 +391,7 @@ export function EcosystemWorkbench({ onBookProduct }: EcosystemWorkbenchProps) {
                 <div className="space-y-3">
                   {currentScenario.phases.map((phase) => (
                     <div key={phase.span} className="space-y-0.5">
-                      <p className="text-xs font-mono text-blue-400">{phase.span}</p>
+                      <p className="text-xs font-mono text-emerald-400">{phase.span}</p>
                       <p className="text-sm text-zinc-300 leading-relaxed">{phase.detail}</p>
                     </div>
                   ))}
@@ -410,7 +410,7 @@ export function EcosystemWorkbench({ onBookProduct }: EcosystemWorkbenchProps) {
                   </div>
                   <div>
                     <p className="text-xs text-zinc-500">Confidence</p>
-                    <p className="text-sm font-semibold text-blue-400 font-mono tabular-nums mt-0.5">
+                    <p className="text-sm font-semibold text-emerald-400 font-mono tabular-nums mt-0.5">
                       {currentScenario.confidence}
                     </p>
                   </div>
@@ -440,7 +440,7 @@ export function EcosystemWorkbench({ onBookProduct }: EcosystemWorkbenchProps) {
                     >
                       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                         <div className="space-y-1">
-                          <p className="text-xs text-blue-400">{proj.status}</p>
+                          <p className="text-xs text-emerald-400">{proj.status}</p>
                           <p className="font-display text-base font-semibold text-zinc-50">
                             {proj.title}
                           </p>
@@ -451,7 +451,7 @@ export function EcosystemWorkbench({ onBookProduct }: EcosystemWorkbenchProps) {
                           onClick={() => toggleJoinProject(proj.id)}
                           className={`px-3.5 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                             joined
-                              ? 'bg-blue-600 text-white'
+                              ? 'bg-emerald-600 text-white'
                               : 'bg-zinc-900 hover:bg-zinc-800 text-zinc-200 border border-zinc-700'
                           }`}
                         >
